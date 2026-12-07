@@ -148,12 +148,38 @@
     if (q && selF && selF.querySelector('option[value="' + q + '"]')) selF.value = q;
     if (tq) { var r = form.querySelector('input[name="tipo"][value="' + tq + '"]'); if (r) r.checked = true; }
     form.addEventListener('input', function (e) { if (e.target.getAttribute('aria-invalid') === 'true') e.target.setAttribute('aria-invalid', 'false'); });
+    var dateF = form.querySelector('#f-date'); if (dateF) { var td = new Date(); td.setMinutes(td.getMinutes() - td.getTimezoneOffset()); dateF.min = td.toISOString().slice(0, 10); }
+    function syncVisit() { var t = form.querySelector('input[name="tipo"]:checked'); var on = t && t.value === 'visita'; form.querySelectorAll('.visit-only').forEach(function (f) { f.hidden = !on; }); }
+    form.querySelectorAll('input[name="tipo"]').forEach(function (r) { r.addEventListener('change', syncVisit); }); syncVisit();
     form.addEventListener('submit', function (e) {
       e.preventDefault(); var ok = true;
       form.querySelectorAll('[required]').forEach(function (i) { var bad = !i.value.trim() || (i.type === 'email' && !/^\S+@\S+\.\S+$/.test(i.value)); i.setAttribute('aria-invalid', bad); if (bad) ok = false; });
       form.querySelector('.err').hidden = ok; form.querySelector('.send-err').hidden = true;
       if (!ok) { var f1 = form.querySelector('[aria-invalid="true"]'); if (f1) f1.focus(); return; }
       var btn = form.querySelector('button[type="submit"]'), lbl = btn.querySelector('.lbl'), was = lbl.textContent;
+      var wa = form.getAttribute('data-wa');
+      if (wa) {
+        /* WhatsApp: se abre con la solicitud escrita (dentro del clic, para que el navegador no lo bloquee)
+           y se envía además una copia por correo en segundo plano. */
+        var fd = new FormData(form), tipoEl = form.querySelector('input[name="tipo"]:checked');
+        var val = function (n) { return (fd.get(n) || '').toString().trim(); };
+        var tipoTxt = tipoEl ? tipoEl.parentNode.textContent.trim() : '';
+        var prop = selF ? selF.options[selF.selectedIndex].text : '';
+        var L = [es ? 'Hola, les escribo desde cuboparkcr.com.' : 'Hello, I am writing from cuboparkcr.com.', '',
+          '*' + tipoTxt + '*', (es ? 'Propiedad: ' : 'Property: ') + prop, (es ? 'Nombre: ' : 'Name: ') + val('nombre')];
+        if (val('empresa')) L.push((es ? 'Empresa: ' : 'Company: ') + val('empresa'));
+        L.push((es ? 'Correo: ' : 'Email: ') + val('correo'), (es ? 'Teléfono: ' : 'Phone: ') + val('telefono'));
+        if (tipoEl && tipoEl.value === 'visita' && (val('fecha') || val('hora'))) {
+          var fe = val('fecha'); if (fe) { var p2 = fe.split('-'); fe = p2[2] + '/' + p2[1] + '/' + p2[0]; }
+          L.push((es ? 'Visita preferida: ' : 'Preferred visit: ') + [fe, val('hora')].filter(Boolean).join(' · '));
+        }
+        if (val('mensaje')) L.push('', (es ? 'Mensaje: ' : 'Message: ') + val('mensaje'));
+        var url = 'https://wa.me/' + wa + '?text=' + encodeURIComponent(L.join('\n'));
+        window.open(url, '_blank', 'noopener');
+        try { fetch(form.action, { method: 'POST', body: fd, headers: { 'Accept': 'application/json' }, keepalive: true }).catch(function () {}); } catch (x) {}
+        form.hidden = true; var wb = d.querySelector('#lead-wa'); wb.querySelector('.wa-go').href = url; wb.hidden = false; wb.focus();
+        return;
+      }
       btn.disabled = true; btn.setAttribute('aria-busy', 'true'); lbl.textContent = es ? 'Enviando…' : 'Sending…';
       fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
         .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })

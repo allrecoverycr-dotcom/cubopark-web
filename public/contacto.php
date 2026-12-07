@@ -26,6 +26,8 @@ $interes  = clean('interes', 40);
 $tipos    = ['info' => 'Solicitar información', 'visita' => 'Solicitar visita', 'alquiler' => 'Condiciones de alquiler'];
 $tipo     = $tipos[clean('tipo', 20)] ?? 'Solicitar información';
 $idioma   = clean('idioma', 2);
+$fecha    = clean('fecha', 20);
+$hora     = clean('hora', 20);
 $mensaje  = isset($_POST['mensaje']) ? mb_substr(strip_tags(trim((string)$_POST['mensaje'])), 0, 3000) : '';
 
 if ($nombre === '' || $telefono === '' || !filter_var($correo, FILTER_VALIDATE_EMAIL)) {
@@ -34,7 +36,7 @@ if ($nombre === '' || $telefono === '' || !filter_var($correo, FILTER_VALIDATE_E
 
 $asunto = 'Cubo Park · ' . $tipo . ': ' . $interes . ' · ' . $nombre;
 $cuerpo = "Nueva solicitud desde cuboparkcr.com\n\n"
-  . "Tipo de solicitud: $tipo\nPropiedad: $interes\nNombre: $nombre\nEmpresa: $empresa\nCorreo: $correo\nTeléfono: $telefono\nIdioma: $idioma\n\nMensaje:\n$mensaje\n";
+  . "Tipo de solicitud: $tipo\nPropiedad: $interes\nNombre: $nombre\nEmpresa: $empresa\nCorreo: $correo\nTeléfono: $telefono\n" . ($fecha || $hora ? "Visita preferida: $fecha $hora\n" : "") . "Idioma: $idioma\n\nMensaje:\n$mensaje\n";
 $headers = [
   'From: Cubo Park <' . $FROM . '>',
   'Reply-To: ' . $correo,
