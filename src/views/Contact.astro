@@ -53,6 +53,7 @@ const kinds: [string, string, string][] = [['info', 'Solicitar información', 'R
     </div>
     <aside class="pricebox contact-side">
       {C.phone && <div class="it"><span class="k">{t('Teléfono', 'Phone')}</span><a class="v" href={'tel:' + C.phone.replace(/[^+\d]/g, '')}>{C.phone}</a></div>}
+      {wa && <div class="it"><span class="k">WhatsApp</span><a class="v" href={wa} target="_blank" rel="noopener">{C.whatsapp_display}</a></div>}
       {C.email && <div class="it"><span class="k">{t('Correo', 'Email')}</span><a class="v" href={'mailto:' + C.email}>{C.email}</a></div>}
       {hours && <div class="it"><span class="k">{t('Horario de atención', 'Office hours')}</span><span class="v">{hours}</span></div>}
       <div class="it"><span class="k">{t('Dirección', 'Address')}</span><span class="v">Calle Potrerillos, San Rafael, Alajuela, Costa Rica</span></div>

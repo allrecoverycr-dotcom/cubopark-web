@@ -8,7 +8,7 @@
 //   hours_es / hours_en               → horario de atención / visitas
 //
 // PENDIENTES (validar con el propietario antes de completar):
-//   - Teléfono comercial, WhatsApp, horario de atención y de visitas
+//   - Teléfono comercial, horario de atención y de visitas
 //   - Correo que recibe el formulario: info@cuboparkcr.com (variable $TO en public/contacto.php)
 export const SITE = {
   name: 'Cubo Park Condominio',
@@ -21,7 +21,8 @@ export const SITE = {
   },
   contact: {
     phone: null as string | null,
-    whatsapp: null as string | null,
+    whatsapp: '50685177962' as string | null,
+    whatsapp_display: '+506 8517-7962',
     email: 'info@cuboparkcr.com' as string | null,
     hours_es: null as string | null,
     hours_en: null as string | null,
