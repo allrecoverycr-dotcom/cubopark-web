@@ -39,7 +39,7 @@ const kinds: [string, string, string][] = [['info', 'Solicitar información', 'R
           <select id="f-int" name="interes">{opts.map(([v, es, en]) => <option value={v}>{t(es, en)}</option>)}</select></div>
         <div class="field"><label for="f-name">{t('Nombre completo', 'Full name')} <span aria-hidden="true">*</span></label><input id="f-name" name="nombre" required autocomplete="name" /></div>
         <div class="field"><label for="f-co">{t('Empresa', 'Company')}</label><input id="f-co" name="empresa" autocomplete="organization" /></div>
-        <div class="field"><label for="f-mail">{t('Correo electrónico', 'Email')} <span aria-hidden="true">*</span></label><input id="f-mail" name="correo" type="email" required autocomplete="email" /></div>
+        <div class="field"><label for="f-mail">{t('Correo electrónico (le enviamos la ficha técnica)', 'Email (we’ll send you the technical sheet)')} <span aria-hidden="true">*</span></label><input id="f-mail" name="correo" type="email" required autocomplete="email" /></div>
         <div class="field"><label for="f-tel">{t('Teléfono o WhatsApp', 'Phone or WhatsApp')} <span aria-hidden="true">*</span></label><input id="f-tel" name="telefono" type="tel" required autocomplete="tel" /></div>
         <div class="field visit-only"><label for="f-date">{t('Fecha preferida para la visita', 'Preferred visit date')}</label><input id="f-date" name="fecha" type="date" /></div>
         <div class="field visit-only"><label for="f-hora">{t('Horario preferido', 'Preferred time')}</label><select id="f-hora" name="hora"><option value="">{t('Sin preferencia', 'No preference')}</option><option value={t('Mañana', 'Morning')}>{t('Mañana', 'Morning')}</option><option value={t('Tarde', 'Afternoon')}>{t('Tarde', 'Afternoon')}</option></select></div>
@@ -47,15 +47,15 @@ const kinds: [string, string, string][] = [['info', 'Solicitar información', 'R
         <p class="note full">{t('* Campos obligatorios. Usamos sus datos únicamente para responder a esta solicitud.', '* Required fields. We use your details only to reply to this enquiry.')}</p>
         <p class="err full" role="alert" hidden>{t('Complete su nombre, un correo válido y un teléfono.', 'Please enter your name, a valid email and a phone number.')}</p>
         <p class="err full send-err" role="alert" hidden>{t('No pudimos enviar su solicitud. Sus datos siguen en el formulario: intente de nuevo en unos minutos.', 'We couldn’t send your request. Your details are still in the form: please try again in a few minutes.')}</p>
-        {C.whatsapp && <p class="note full wa-note">{t('Al enviar se abre WhatsApp con su solicitud ya escrita: solo toque Enviar para que nos llegue.', 'When you submit, WhatsApp opens with your request already written: just tap Send so it reaches us.')}</p>}
+        {C.whatsapp && <p class="note full wa-note">{t('Al enviar se abre WhatsApp con su solicitud ya escrita: solo toque Enviar para que nos llegue. Además, le enviamos a su correo la ficha técnica en PDF de la propiedad.', 'When you submit, WhatsApp opens with your request already written: just tap Send so it reaches us. We also email you the property’s technical sheet (PDF).')}</p>}
         <div class="full"><button class="btn btn-red" type="submit"><span class="lbl">{C.whatsapp ? t('Enviar por WhatsApp', 'Send via WhatsApp') : t('Enviar solicitud', 'Send request')}</span> <Arrow /></button></div>
       </form>
       <div id="lead-ok" class="ok" tabindex="-1" hidden><span class="eyebrow">{t('Solicitud recibida', 'Request received')}</span>
         <h2 class="h-m">{t('Gracias. Le contactaremos pronto.', 'Thank you. We’ll be in touch soon.')}</h2>
-        <p class="muted">{t('Recibimos sus datos y la propiedad de su interés.', 'We have received your details and the property you are interested in.')}</p></div>
+        <p class="muted">{t('Recibimos sus datos y le enviamos a su correo la ficha técnica en PDF de la propiedad.', 'We have received your details and emailed you the property’s technical sheet (PDF).')}</p></div>
       <div id="lead-wa" class="ok" tabindex="-1" hidden><span class="eyebrow">{t('Último paso', 'Last step')}</span>
         <h2 class="h-m">{t('Su solicitud está lista en WhatsApp.', 'Your request is ready in WhatsApp.')}</h2>
-        <p class="muted">{t('Toque Enviar en WhatsApp para que nos llegue. Si WhatsApp no se abrió, use este botón.', 'Tap Send in WhatsApp so it reaches us. If WhatsApp did not open, use this button.')}</p>
+        <p class="muted">{t('Toque Enviar en WhatsApp para que nos llegue. Si WhatsApp no se abrió, use este botón. La ficha técnica en PDF va en camino a su correo; si no la ve en unos minutos, revise la carpeta de correo no deseado.', 'Tap Send in WhatsApp so it reaches us. If WhatsApp did not open, use this button. The technical sheet (PDF) is on its way to your inbox; if you don’t see it in a few minutes, check your spam folder.')}</p>
         <a class="btn btn-red wa-go" href="#" target="_blank" rel="noopener" style="margin-top:22px">{t('Abrir WhatsApp', 'Open WhatsApp')} <Arrow /></a></div>
     </div>
     <aside class="pricebox contact-side">
